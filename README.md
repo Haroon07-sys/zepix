@@ -3,6 +3,15 @@ Free · No sign-up
 
 Zapix is a fast, clean IPTV player that brings you live TV from around the world. Search every channel at once, jump to any channel by its number, and fall asleep with a timer. Watch on your Android phone or right here in your browser.
 
+📥 Available On
+Web: zapix.netlify.app
+
+Orion Appstore: Download
+
+Huawei AppGallery: Download
+
+Itch.io: Download
+
 ✨ Features
 Everything you need to find and watch, built around speed and simplicity.
 
@@ -18,7 +27,7 @@ Everything you need to find and watch, built around speed and simplicity.
 
 📺 Cast to your TV: On the web version in Chrome or Edge, send a channel to your Chromecast.
 
-📥 Get Zapix
+📥 Get Zapix (Install Guide)
 Install in under a minute. Use the Android app, or just open the web version on any device. No account needed.
 
 Web Version
@@ -26,7 +35,7 @@ Open zapix.netlify.app in any modern browser.
 On iPhone or iPad: Tap the Share button and choose Add to Home Screen for quick access.
 
 Android App
-Download the app: Get the Zapix file.
+Download the app: Get the Zapix file from one of the stores listed above.
 
 Allow the install: Open the file. If Android asks, allow installing apps from your browser or file manager.
 
@@ -62,3 +71,5 @@ Only your favorites and settings, and they stay on your own device.
 
 ⚖️ Disclaimer
 Zapix does not host, upload, or control any channel content. All channel names, logos, and streams belong to their owners. If you own content and want it removed, please see the Terms & Conditions on the website.
+
+
