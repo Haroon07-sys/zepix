@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;color:var(--muted);f
     <h1>Live TV from <em>around the world</em></h1>
     <p class="lead">Search every channel at once, jump to any channel by its number, and fall asleep with a timer. Watch on your Android phone, on your TV or right here in your browser.</p>
     <div class="cta">
-      <a class="btn primary apk-only" href="app/Zapix.apk" download="Zapix.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download for Android</a>
+      <a class="btn primary apk-only" href="Zapix.apk" download="Zapix.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download for Android</a>
       <a class="btn" href="app/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Watch on the web</a>
     </div>
     <div class="meta apk-only">Version 1.6.0 &middot; 1.5 MB &middot; Android 5.0 or newer</div>
@@ -180,7 +180,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;color:var(--muted);f
 </div></div>
 
 <section class="stats" aria-label="Zapix at a glance"><div class="wrap">
-  <div class="stat"><b>5,000+</b><span>live channels</span></div>
+  <div class="stat"><b>7,200+</b><span>live channels</span></div>
   <div class="stat"><b>100+</b><span>countries</span></div>
   <div class="stat"><b>Free</b><span>no account needed</span></div>
   <div class="stat"><b>3 ways</b><span>phone, TV or browser</span></div>
@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;color:var(--muted);f
   <div class="dl">
     <div><h3>Zapix for Android</h3><p>Version 1.6.0 &middot; 1.5 MB &middot; Android 5.0 or newer &middot; Also works on Android TV</p></div>
     <div class="cta">
-      <a class="btn primary apk-only" href="app/Zapix.apk" download="Zapix.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download APK</a>
+      <a class="btn primary apk-only" href="Zapix.apk" download="Zapix.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download APK</a>
       <a class="btn" href="app/index.html">Open web version</a>
     </div>
   </div>
@@ -308,5 +308,18 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;color:var(--muted);f
   document.getElementById("next").addEventListener("click",function(){by(1)});
 })();
 </script>
+<style>::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}</style>
+<script>(function(){var b=document.getElementById("theme"),R=document.documentElement,go=false,busy=false;
+if(!b||!document.startViewTransition)return;
+document.addEventListener("click",function(e){
+  if(go||!b.contains(e.target))return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  e.preventDefault();e.stopImmediatePropagation();if(busy)return;busy=true;
+  var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  var st=document.createElement("style");st.textContent="*{transition:none!important}";document.head.appendChild(st);
+  var t=document.startViewTransition(function(){go=true;b.click();go=false});
+  t.ready.then(function(){R.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+end+"px at "+x+"px "+y+"px)"]},{duration:650,easing:"ease-in-out",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+  var done=function(){st.remove();busy=false};t.finished.then(done,done);
+},true)})();</script>
 </body>
 </html>
