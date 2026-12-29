@@ -154,5 +154,18 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close()});
 })();
 </script>
+<style>::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}</style>
+<script>(function(){var b=document.getElementById("theme"),R=document.documentElement,go=false,busy=false;
+if(!b||!document.startViewTransition)return;
+document.addEventListener("click",function(e){
+  if(go||!b.contains(e.target))return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  e.preventDefault();e.stopImmediatePropagation();if(busy)return;busy=true;
+  var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  var st=document.createElement("style");st.textContent="*{transition:none!important}";document.head.appendChild(st);
+  var t=document.startViewTransition(function(){go=true;b.click();go=false});
+  t.ready.then(function(){R.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+end+"px at "+x+"px "+y+"px)"]},{duration:650,easing:"ease-in-out",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+  var done=function(){st.remove();busy=false};t.finished.then(done,done);
+},true)})();</script>
 </body>
 </html>
