@@ -211,14 +211,40 @@ a.play{display:block;color:inherit;text-decoration:none}
 .faqmore{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-2);font-weight:700;text-decoration:none;font-size:14px}
 .disc{flex:1 1 100%;margin:0 auto 4px;text-align:center;max-width:640px;line-height:1.5}
 .logo{display:flex;align-items:center;gap:10px}.logo svg{width:32px;height:32px;flex:0 0 auto}
+/* floating glass tab bar */
+@media(max-width:1023.98px){
+nav.tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));height:70px;padding:5px;max-width:520px;margin:0 auto;gap:4px;border:1px solid var(--line-2);border-top-color:rgba(255,255,255,.45);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.35);background:rgba(16,16,20,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+nav.tabs a{flex:1;min-width:0;height:100%;border-radius:999px;color:#b8b8bd;font-size:12px}
+nav.tabs a[aria-current=page]{color:#fff;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.26),rgba(255,255,255,.12) 60%)}
+nav.tabs svg{width:25px;height:25px}
+nav.tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.75))}
+:root[data-theme=light] nav.tabs{background:rgba(255,255,255,.92);border-top-color:var(--line-2)}
+:root[data-theme=light] nav.tabs a{color:#56637c}
+:root[data-theme=light] nav.tabs a[aria-current=page]{color:#0b1220;background:rgba(10,20,40,.09)}
+:root[data-theme=light] nav.tabs a[aria-current=page] svg{filter:none}
+nav.tabs a[aria-current=page]:not([href="search.html"]) svg{fill:currentColor}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:1023.98px) and (max-height:480px) and (orientation:landscape){nav.tabs{height:60px}}
+/* dark glass bar, pink hearts, tap animations */
+@media(max-width:1023.98px){:root:not([data-theme=light]) nav.tabs{background:rgba(12,14,20,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.45)}}
+.fav[aria-pressed=true],.hero .fav[aria-pressed=true]{color:#ff4d8d}
+.hero .fav[aria-pressed=true]{background:rgba(255,77,141,.18);border-color:rgba(255,77,141,.6)}
+.hero .watch{position:relative;overflow:hidden;transition:transform .12s}
+.hero .watch:active,.hero .watch.tap{transform:scale(.95)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;transform:scale(0);animation:ripple .5s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.fav.pop svg{animation:pop .45s ease-out}
+@keyframes pop{30%{transform:scale(1.45)}55%{transform:scale(.85)}80%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.fav.pop svg,.ripple{animation:none;display:revert}.ripple{display:none}.hero .watch{transition:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <div class="head"><div><h1>FAQs</h1><p class="sub">Quick answers about Zapix</p></div><button class="theme" id="theme" type="button" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg></button></div>
 <div class="zx-ad" data-slot="top"></div>
-<div class="faq"><details><summary>What is Zapix?</summary><div class="a">Zapix is a free live TV player. It lists public channels from many countries and plays them straight from the channel's own server. Zapix does not host or store any video.</div></details><details><summary>Is Zapix really free?</summary><div class="a">Yes. You don't need an account or a payment. The app is supported by banner ads.</div></details><details><summary>Why does a channel say it is offline?</summary><div class="a">Channels are run by other companies and can go down or change address at any time. Some only work inside their home country. A VPN set to that country can help. You can tap Try another channel on the player, or pick a different channel.</div></details><details><summary>How do I find channels in my language?</summary><div class="a">Open Live TV, choose a country, then use the Language menu under the category buttons. It lists the languages in that country with the number of channels for each.</div></details><details><summary>How do I save my favorite channels?</summary><div class="a">Tap the heart on any channel. Your favorites are kept on this device only, and you can see them on the Favorites tab. Clearing your browser or app data removes them.</div></details><details><summary>How do I jump to a channel number?</summary><div class="a">On Home tap Jump to #, or open Search and type a number. In the player you can also press number keys. Channel numbers are the position of the channel in the country list.</div></details><details><summary>Can I set a sleep timer?</summary><div class="a">Yes. Use the Sleep button on Home or in the player and choose 15 minutes up to 2 hours. Playback stops when the time ends.</div></details><details><summary>Does Zapix work on a TV with a remote?</summary><div class="a">Yes. TV mode turns on by itself on most smart TVs and Fire TV or Android TV devices. If it does not, tap TV mode in the page footer or add ?tv=1 to the address. Use the arrow keys to move, OK to select, and Back to go back. In the player, up and down change channel and left and right change volume.</div></details><details><summary>Why do I see ads?</summary><div class="a">Ads pay for the service so it can stay free. Ads come from a third-party network and we don't control what they show. See the Privacy Policy for details.</div></details><details><summary>What data does Zapix collect?</summary><div class="a">Zapix has no accounts and doesn't ask for your name, email or location. Favorites, history and settings stay on your device. Read the Privacy Policy for the full details.</div></details><details><summary>How do I ask for a channel to be removed?</summary><div class="a">Email haroonbaloch1926@gmail.com with the channel name, a link to it, and proof that you own it. See the Terms &amp; Conditions for more.</div></details></div>
-<p class="sub" style="margin-top:18px">Still need help? Email <a href="mailto:haroonbaloch1926@gmail.com" style="color:var(--accent-2)">haroonbaloch1926@gmail.com</a>.</p>
+<div class="faq"><details><summary>What is Zapix?</summary><div class="a">Zapix is a free live TV player. It lists public channels from many countries and plays them straight from the channel's own server. Zapix does not host or store any video.</div></details><details><summary>Is Zapix really free?</summary><div class="a">Yes. You don't need an account or a payment. The app is supported by banner ads.</div></details><details><summary>Why does a channel say it is offline?</summary><div class="a">Channels are run by other companies and can go down or change address at any time. Some only work inside their home country. A VPN set to that country can help. You can tap Try another channel on the player, or pick a different channel.</div></details><details><summary>How do I find channels in my language?</summary><div class="a">Open Live TV, choose a country, then use the Language menu under the category buttons. It lists the languages in that country with the number of channels for each.</div></details><details><summary>How do I save my favorite channels?</summary><div class="a">Tap the heart on any channel. Your favorites are kept on this device only, and you can see them on the Favorites tab. Clearing your browser or app data removes them.</div></details><details><summary>How do I jump to a channel number?</summary><div class="a">On Home tap Jump to #, or open Search and type a number. In the player you can also press number keys. Channel numbers are the position of the channel in the country list.</div></details><details><summary>Can I set a sleep timer?</summary><div class="a">Yes. Use the Sleep button on Home or in the player and choose 15 minutes up to 2 hours. Playback stops when the time ends.</div></details><details><summary>Does Zapix work on a TV with a remote?</summary><div class="a">Yes. TV mode turns on by itself on most smart TVs and Fire TV or Android TV devices. If it does not, tap TV mode in the page footer or add ?tv=1 to the address. Use the arrow keys to move, OK to select, and Back to go back. In the player, up and down change channel and left and right change volume.</div></details><details><summary>Why do I see ads?</summary><div class="a">Ads pay for the service so it can stay free. Ads come from a third-party network and we don't control what they show. See the Privacy Policy for details.</div></details><details><summary>What data does Zapix collect?</summary><div class="a">Zapix has no accounts and doesn't ask for your name, email or location. Favorites, history and settings stay on your device. Read the Privacy Policy for the full details.</div></details><details><summary>How do I ask for a channel to be removed?</summary><div class="a">Email zapixsupport@gmail.com with the channel name, a link to it, and proof that you own it. See the Terms &amp; Conditions for more.</div></details></div>
+<p class="sub" style="margin-top:18px">Still need help? Email <a href="mailto:zapixsupport@gmail.com" style="color:var(--accent-2)">zapixsupport@gmail.com</a>.</p>
 <div class="zx-ad" data-slot="bottom"></div>
 <footer class="foot"><p class="disc">Channels are public streams from the IPTV-org directory. Zapix does not host any video, and some channels go offline or are limited to their own country.</p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="faq.html">FAQs</a><a href="#" id="tvlink" role="button">TV mode</a><span>&copy; 2026 Zapix &middot; v1.1.0</span></footer>
 </main>
@@ -346,7 +372,7 @@ function fill(ul,items,o){ul.textContent="";items.forEach(function(c,i){ul.appen
 var UA=navigator.userAgent,TVQ=/[?&]tv=(\d)/.exec(location.search);
 if(TVQ){try{localStorage.setItem("zapix-tv",TVQ[1])}catch(e){}}
 var TVS=null;try{TVS=localStorage.getItem("zapix-tv")}catch(e){}
-var TV=TVQ?TVQ[1]==="1":(TVS==="1"||(TVS!=="0"&&(/\bAFT[A-Z0-9]/.test(UA)||/Tizen|Web0S|WebOS|SmartTV|SMART-TV|HbbTV|BRAVIA|Android TV|CrKey|NetCast|VIDAA|GoogleTV/i.test(UA))));
+var TV=TVQ?TVQ[1]==="1":(TVS==="1"||(TVS!=="0"&&(/\bAFT[A-Z0-9]/.test(UA)||/Tizen|Web0S|WebOS|SmartTV|SMART-TV|HbbTV|BRAVIA|Android TV|CrKey|NetCast|VIDAA|GoogleTV/i.test(UA)||(/Android/.test(UA)&&!navigator.maxTouchPoints&&screen.width>=900&&screen.width>screen.height))));
 if(TV)document.documentElement.classList.add("tv");
 var CHL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',CHR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function hscroll(row){
@@ -511,5 +537,19 @@ document.addEventListener("click",function(e){
   t.ready.then(function(){R.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+end+"px at "+x+"px "+y+"px)"]},{duration:650,easing:"ease-in-out",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
   var done=function(){st.remove();busy=false};t.finished.then(done,done);
 },true)})();</script>
+<script>
+document.addEventListener("click",function(e){
+  var f=e.target.closest(".fav");
+  if(f){f.classList.remove("pop");void f.offsetWidth;f.classList.add("pop")}
+  var w=e.target.closest(".hero .watch");
+  if(!w)return;
+  var r=w.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement("span");
+  s.className="ripple";s.style.width=s.style.height=d+"px";
+  s.style.left=(e.detail?e.clientX-r.left:r.width/2)-d/2+"px";s.style.top=(e.detail?e.clientY-r.top:r.height/2)-d/2+"px";
+  w.appendChild(s);w.classList.add("tap");
+  setTimeout(function(){w.classList.remove("tap");s.remove()},500);
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();setTimeout(function(){location.href=w.href},220)}
+},true);
+</script>
 </body>
 </html>
